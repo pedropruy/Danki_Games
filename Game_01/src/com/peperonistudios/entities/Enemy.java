@@ -168,7 +168,7 @@ public class Enemy extends Creature {
 					life -= e.damage;
 					this.isDamaged = true;
 				} 
-				Game.projectiles.remove(e);
+				e.destroySelf();
 			}
 		}
 

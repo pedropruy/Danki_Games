@@ -1,8 +1,6 @@
 package com.peperonistudios.graficos;
 
-import java.awt.BasicStroke;
 import java.awt.Color;
-import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
@@ -20,6 +18,8 @@ public class UI {
 	private static BufferedImage iconFire = Game.spritesheet.getSprite(32, 64, 16, 16);
 	private static BufferedImage iconIce = Game.spritesheet.getSprite(64, 64, 16, 16);
    
+    private static BufferedImage deathSkull = Game.spritesheet.getSprite(128, 80, 16, 16);
+
     private final static int offsetUI = 3;
 
 	public static BufferedImage minimap = null;
@@ -33,8 +33,9 @@ public class UI {
     private static String[] currentLine;
     public static int curIndex = 0, lineIndex = 0, time = 0, maxTime = 1;
 
-	public static boolean showMessageGameOver = false;
-	public static int framesMessageGameOver = 0;
+	public static boolean showMsgGameOver = false, loopBackGameOver = true;
+	public static int framesMsgGameOver = 0, maxFramesMsgGameOver = 25;
+	public static int framesBackGameOver = 0, maxFramesBackGameOver = 60;
 
     private static Lightmap lightmap = null;
 
@@ -78,12 +79,25 @@ public class UI {
                 break;
 
             case "GameOver":
-                framesMessageGameOver++;
-                if (framesMessageGameOver == 20) {
-                    framesMessageGameOver = 0;
-                    if (showMessageGameOver) {
-                        showMessageGameOver = false;
-                    } else { showMessageGameOver = true; }
+                framesMsgGameOver++;
+                if (framesMsgGameOver == maxFramesMsgGameOver) {
+                    framesMsgGameOver = 0;
+                    if (showMsgGameOver) {
+                        showMsgGameOver = false;
+                    } else { showMsgGameOver = true; }
+                }
+
+                if (loopBackGameOver) {
+                    framesBackGameOver++;
+                    if (framesBackGameOver == maxFramesBackGameOver)
+                        loopBackGameOver = false;
+                } else {
+                    if (framesBackGameOver > 0)
+                        framesBackGameOver--;
+                    else {
+                        framesBackGameOver = 0;
+                        loopBackGameOver = true;
+                    }
                 }
                 break;
         }
@@ -106,7 +120,9 @@ public class UI {
     }
 
     public void drawDialogueScreen(Graphics2D g2d, String text) {
-        if (text == null) return;
+        String[] lines = currentLine;
+
+        if (text == null || lines == null || lines.length == 0) return;
 
         // Dialogue box
         g2d.setColor(new Color(0, 0, 0, 200));
@@ -117,9 +133,11 @@ public class UI {
         g2d.drawRoundRect(xBox+2, yBox+2, widthBox-4, heightBox-5, 13, 13);*/
 
         // Dialogue text
-        g2d.setFont(new Font("Arial", Font.PLAIN, 10));
+        g2d.setFont(Game.arial);
         g2d.setColor(Color.WHITE);
-        for (int i = 0; i < currentLine.length; i++) {
+        for (int i = 0; i < lines.length; i++) {
+            if (lines[i] == null) continue;
+            
             if (i < lineIndex) {
                 g2d.drawString(currentLine[i], xMsg, yMsg + (i * 12));
             } 
@@ -184,6 +202,23 @@ public class UI {
         }
     }
 
+    public void drawGameOver(Graphics2D g2d) {
+        g2d.setColor(new Color((framesBackGameOver/2)*6,0,0,150));
+        g2d.fillRect(0, 0, Game.WIDTH, Game.HEIGHT);
+
+        g2d.drawImage(deathSkull, 57, 98, null);
+        g2d.drawImage(deathSkull, Game.WIDTH-55-16, 98, null);
+
+        g2d.setFont(Game.kiwi);
+        g2d.setColor(Color.RED);
+        g2d.drawString("GAME OVER!", 80, 110);
+
+        g2d.setColor(Color.WHITE);
+        g2d.setFont(Game.hearts);
+        if (showMsgGameOver)
+            g2d.drawString("> Pressione enter para reiniciar <", 17, 127);
+    }
+
     public void render(Graphics2D g2d) {
         switch (Game.gameState) {
             case "Menu":
@@ -204,15 +239,7 @@ public class UI {
                 break;
 
             case "GameOver":
-                g2d.setColor(new Color(0,0,0,150));
-                g2d.fillRect(0, 0, Game.WIDTH, Game.HEIGHT);
-                g2d.setFont(Game.kiwi);
-                g2d.setColor(Color.RED);
-                g2d.drawString("GAME OVER!", 80, 110);
-                g2d.setColor(Color.WHITE);
-                g2d.setFont(Game.hearts);
-                if (showMessageGameOver)
-                    g2d.drawString("> Pressione enter para reiniciar <", 17, 127);
+                drawGameOver(g2d);
                 break;
         }
     }

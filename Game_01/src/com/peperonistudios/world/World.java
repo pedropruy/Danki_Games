@@ -12,6 +12,7 @@ import com.peperonistudios.entities.Creature;
 import com.peperonistudios.entities.Enemy;
 import com.peperonistudios.entities.Entity;
 import com.peperonistudios.entities.Npc;
+import com.peperonistudios.entities.Particle;
 import com.peperonistudios.entities.Elixir;
 import com.peperonistudios.entities.Player;
 import com.peperonistudios.entities.Projectile;
@@ -184,8 +185,17 @@ public class World {
         }
     }
 
+    public static void generateParticle(int amount, int x, int y) {
+        for (int i = 0; i < amount; i++) {
+            Game.entities.add(new Particle(x, y, 1, 1, null,
+                                 10, 1, 1, 1, 1));
+        }
+    }
+
     public static boolean isFreeCreature(int xnext, int ynext, int zplayer) {
+        // Facilita a movimentação do Player
         int pxl_a_menos = 2;
+
         // Cantos superiores
         int x1 = (xnext+pxl_a_menos) / TILE_SIZE;
         int y1 = (ynext+pxl_a_menos) / TILE_SIZE;
@@ -200,14 +210,14 @@ public class World {
         int x4 = (xnext+TILE_SIZE-1-pxl_a_menos) / TILE_SIZE;
         int y4 = (ynext+TILE_SIZE-1-pxl_a_menos) / TILE_SIZE;
 
-        if (   !((tiles[x1 + (y1*World.WIDTH)] instanceof WallTile) ||
-                 (tiles[x2 + (y2*World.WIDTH)] instanceof WallTile) ||
-                 (tiles[x3 + (y3*World.WIDTH)] instanceof WallTile) ||
-                 (tiles[x4 + (y4*World.WIDTH)] instanceof WallTile)) &&
-               !((tiles[x1 + (y1*World.WIDTH)] instanceof ObstacleTile) ||
-                 (tiles[x2 + (y2*World.WIDTH)] instanceof ObstacleTile) ||
-                 (tiles[x3 + (y3*World.WIDTH)] instanceof ObstacleTile) ||
-                 (tiles[x4 + (y4*World.WIDTH)] instanceof ObstacleTile)))
+        if (!((tiles[x1 + (y1*World.WIDTH)] instanceof WallTile) ||
+              (tiles[x2 + (y2*World.WIDTH)] instanceof WallTile) ||
+              (tiles[x3 + (y3*World.WIDTH)] instanceof WallTile) ||
+              (tiles[x4 + (y4*World.WIDTH)] instanceof WallTile)) &&
+            !((tiles[x1 + (y1*World.WIDTH)] instanceof ObstacleTile) ||
+              (tiles[x2 + (y2*World.WIDTH)] instanceof ObstacleTile) ||
+              (tiles[x3 + (y3*World.WIDTH)] instanceof ObstacleTile) ||
+              (tiles[x4 + (y4*World.WIDTH)] instanceof ObstacleTile)))
             return true;
         
         if (zplayer > 0) return true;

@@ -71,6 +71,7 @@ public class Npc extends Creature {
         dialogue[0] = "Elimine todas as gosmas e você será muito \nbem recompensado!";
         dialogue[1] = "Olá! Seja muito bem-vindo ao jogo!";
         dialogue[2] = "Cuidado com as gosmas roxas.";
+        dialogue[3] = "início, fim começo é quem sabe já foi!";
     }
 
     public void speak() {

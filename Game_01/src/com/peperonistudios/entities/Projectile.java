@@ -59,16 +59,21 @@ public class Projectile extends Entity{
         y += dy * speed;
 
         if(!World.isFreeProjectile((int)x, (int)y)) {
-            Game.projectiles.remove(this);
+            destroySelf();
         }
 
         duration++;
         if (duration == max_duration) {
-            Game.projectiles.remove(this);
+            destroySelf();
             return;
         }
         if (duration >= 10) index = 0;
         else index = 1;
+    }
+
+    public void destroySelf() {
+        //World.generateParticle(3, (int)(x+width), (int)(y+height));
+        Game.projectiles.remove(this);
     }
 
     public void render(Graphics2D g2d) {

@@ -17,6 +17,7 @@ import java.awt.event.MouseListener;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -76,6 +77,8 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
 	public static Font kiwi;
 	public InputStream h_stream = ClassLoader.getSystemClassLoader().getResourceAsStream("rainyhearts.ttf");
 	public static Font hearts;
+	public InputStream a_stream = ClassLoader.getSystemClassLoader().getResourceAsStream("PIXEARG_.ttf");
+	public static Font arial;
 
 	public static int[] screenPixels;
 
@@ -109,8 +112,12 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
 		try {
 			kiwi = Font.createFont(Font.TRUETYPE_FONT, k_stream).deriveFont(16f);
 			hearts = Font.createFont(Font.TRUETYPE_FONT, h_stream).deriveFont(16f);
+			arial = Font.createFont(Font.TRUETYPE_FONT, a_stream).deriveFont(8f);
 		} catch (FontFormatException e) {
-		} catch (IOException e) {}
+			e.printStackTrace();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 
 		world = new World("/level1.png");
 		//world = new World();
@@ -379,7 +386,6 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
 
 		if (e.getKeyCode() == KeyEvent.VK_ENTER) {
 			if (gameState == "Normal") {
-				//if (UI.showMessage) UI.showMessage = false;
 				player.checkInteraction = true;
 			}
 			if (gameState == "Dialogue") {
