@@ -17,7 +17,6 @@ import java.awt.event.MouseListener;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -306,6 +305,10 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
 
 	@Override
 	public void keyPressed(KeyEvent e) {
+		if (gameState == "Menu" && Menu.controls) {
+			Menu.controls = false;
+		}
+
 		if(e.getKeyCode() == KeyEvent.VK_ESCAPE) {
 			if (gameState == "Normal") {
 				Menu.pause = true;

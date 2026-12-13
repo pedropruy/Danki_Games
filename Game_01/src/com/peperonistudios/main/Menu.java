@@ -17,8 +17,8 @@ import com.peperonistudios.world.World;
 
 public class Menu {
     
-    public static String[] optionsMain = {"Novo Jogo", "Carregar Jogo", "Sair"};
-    public static String[] optionsPause = {"Continuar", "Salvar Jogo", "Carregar Jogo", "Sair"};
+    public static String[] optionsMain = {"Novo Jogo", "Carregar Jogo", "Controles", "Sair"};
+    public static String[] optionsPause = {"Continuar", "Salvar Jogo", "Carregar Jogo", "Controles", "Sair"};
     public static String[] options = optionsMain;
     public int currentOption = 0;
     public int maxOption = options.length - 1;
@@ -28,6 +28,14 @@ public class Menu {
     public static boolean pause = false;
     public static boolean saveExists = false;
     public static boolean saveGame = false;
+
+    public static boolean controls = false;
+    public static String[] controlsText = { "Acessar menu - ESC",
+                                            "Mover - WASD ou Setinhas",
+                                            "Atacar - C",
+                                            "Trocar de magia - V",
+                                            "Pular - Espaço",
+                                            "Interagir com personagens - Enter" };
 
     public void tick() {
         File file = new File("save.txt");
@@ -74,8 +82,12 @@ public class Menu {
                     applySave(saver);
                 }
                 
+            } else if (options[currentOption].equals("Controles")) {
+                controls = true;
+
             } else if (options[currentOption].equals("Sair")) {
                 System.exit(1);
+
             }
         }
     }
@@ -165,27 +177,50 @@ public class Menu {
     }
 
     public void render(Graphics2D g2d) {
-    if (!pause) g2d.setColor(Color.BLACK);
-    else g2d.setColor(new Color(0, 0, 0, 150));
-    g2d.fillRect(0, 0, Game.WIDTH, Game.HEIGHT);
+        if (!controls) {
+            if (!pause) g2d.setColor(Color.BLACK);
+            else g2d.setColor(new Color(0, 0, 0, 175));
+            g2d.fillRect(0, 0, Game.WIDTH, Game.HEIGHT);
 
-    // Desenhando título
-    g2d.setColor(Color.YELLOW);
-    Font titleFont = Game.kiwi.deriveFont(16.0f);
-    g2d.setFont(titleFont);
-    drawCenteredString(g2d, "The Legend of Karma", titleFont, 65);
+            // Desenhando título
+            g2d.setColor(Color.YELLOW);
+            Font titleFont = Game.kiwi.deriveFont(16.0f);
+            g2d.setFont(titleFont);
+            drawCenteredString(g2d, "The Legend of Karma", titleFont, 65);
 
-    // Desenhando as opções
-    g2d.setColor(Color.WHITE);
-    g2d.setFont(Game.hearts);
+            // Desenhando as opções
+            g2d.setColor(Color.WHITE);
+            g2d.setFont(Game.hearts);
 
-    int y = 115;
-    for (int i = 0; i < options.length; i++) {
-        if (options[currentOption].equals(options[i])) 
-            drawCenteredString(g2d, ">  " + options[i] + "  <", Game.hearts, y+(20*i));
-        else drawCenteredString(g2d, options[i], Game.hearts, y+(20*i));
+            int y = 115;
+            for (int i = 0; i < options.length; i++) {
+                if (options[currentOption].equals(options[i])) 
+                    drawCenteredString(g2d, ">  " + options[i] + "  <", Game.hearts, y+(20*i));
+                else drawCenteredString(g2d, options[i], Game.hearts, y+(20*i));
+            }
+            
+        } else {
+            // Menu de Controles
+            g2d.setColor(new Color(0, 0, 0, 200));
+            g2d.fillRect(0, 0, Game.WIDTH, Game.HEIGHT);
+
+            // Desenhando título
+            g2d.setColor(Color.YELLOW);
+            Font titleFont = Game.kiwi.deriveFont(16.0f);
+            g2d.setFont(titleFont);
+            int title_y = 50;
+            drawCenteredString(g2d, "The Legend of Karma", titleFont, title_y);
+
+            title_y += 30;
+            g2d.setFont(Game.hearts);
+            g2d.setColor(Color.WHITE);
+            for (int i = 0; i <= controlsText.length; i++) {
+                if (i == controlsText.length)
+                    drawCenteredString(g2d, ">  Qualquer tecla para voltar  <", Game.hearts, title_y+(15*(i+1)));
+                else drawCenteredString(g2d, controlsText[i], Game.hearts, title_y+(15*i));
+            }
+        }
     }
-}
 
     public void drawCenteredString(Graphics2D g2d, String text, Font font, int y) {
         FontMetrics fm = g2d.getFontMetrics(font);

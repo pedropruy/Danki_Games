@@ -1,0 +1,8 @@
+1. Movimentação e Colisão do Player em todas as direções;
+2. Movimentação A* do Iminigo;
+    - Inserir a movimentação original do Pac-Man (cada fantasma é diferente).
+3. Sistema simples de Vida para o Player;
+4. Efeitos sonoros;
+    - Música de fundo. 
+5. Modo fantasma dos inimigos;
+6. Coletar moedas para ganhar o jogo.
