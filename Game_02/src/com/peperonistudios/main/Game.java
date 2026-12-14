@@ -25,6 +25,7 @@ import javax.imageio.ImageIO;
 import javax.swing.JFrame;
 
 import com.peperonistudios.entities.Entity;
+import com.peperonistudios.entities.Collectable;
 import com.peperonistudios.entities.Enemy;
 import com.peperonistudios.entities.Player;
 import com.peperonistudios.graficos.Spritesheet;
@@ -46,6 +47,7 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
 	
 	public static List<Entity> entities;
 	public static List<Enemy> enemies;
+	public static List<Collectable> collectables;
 	public static Spritesheet spritesheet;
 	
 	public static World world;
@@ -80,9 +82,10 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
 
 		//Inicializando objetos
 		screenPixels = ((DataBufferInt) image.getRaster().getDataBuffer()).getData();
-				
+		
 		entities = new ArrayList<Entity>();
 		enemies = new ArrayList<Enemy>();
+		collectables = new ArrayList<Collectable>();
 
 		spritesheet = new Spritesheet("/spritesheet.png");
 		player = new Player(0,0,16,16,16,0);
@@ -171,6 +174,8 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
 		for (int i = 0; i < entities.size(); i++) {
 			entities.get(i).render(g2d);
 		}
+
+		ui.render(g2d);
 			
 		g2d.dispose();
 		g2d = (Graphics2D) bs.getDrawGraphics();

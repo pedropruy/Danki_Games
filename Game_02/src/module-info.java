@@ -4,6 +4,6 @@
 /**
  * 
  */
-module Game_01 {
+module Game_02 {
 	requires java.desktop;
 }

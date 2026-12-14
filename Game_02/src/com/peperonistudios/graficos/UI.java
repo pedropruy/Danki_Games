@@ -1,6 +1,7 @@
 package com.peperonistudios.graficos;
 
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 
@@ -135,6 +136,11 @@ public class UI {
 
     public void drawPlayerHUD (Graphics2D g2d) {
         if (lightmap != null) lightmap.applyLight();
+
+        g2d.setColor(Color.WHITE);
+        g2d.setFont(new Font("arial", Font.BOLD, 10));
+        g2d.drawString("Pontuação: "+Player.pontuacao, 2, 10);
+
     }
 
     public void drawGameOver(Graphics2D g2d) {

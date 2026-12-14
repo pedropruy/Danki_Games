@@ -13,10 +13,12 @@ import com.peperonistudios.world.World;
 
 public class Player extends Creature {
 	
-	public boolean right, up, down, left, ball;
+	public boolean right, up, down, left;
 	public int null_dir = -1;
 	public BufferedImage nullPlayer = Game.spritesheet.getSprite(0, 0, 16, 16);
 	public BufferedImage[] sidePlayer;
+
+	public static int pontuacao = 0;
 	
 	public Player(double x, double y, int width, int height, int xsprite, int ysprite) {
 		super(x, y, width, height, xsprite, ysprite);
@@ -58,6 +60,20 @@ public class Player extends Creature {
 				frames = 0;
 				index++;
 				if(index > maxIndex) { index = 0; }
+			}
+		}
+
+		checkCollisionItems();
+	}
+
+	public void checkCollisionItems () {
+		for (int i = 0; i < Game.collectables.size(); i++) {
+			Entity atual = Game.collectables.get(i);
+			if (Entity.isColliding(this, atual)) {
+				Game.collectables.remove(i);
+				Game.entities.remove(atual);
+				pontuacao += 500;
+				return;
 			}
 		}
 	}

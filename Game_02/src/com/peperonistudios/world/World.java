@@ -7,8 +7,10 @@ import java.util.ArrayList;
 
 import javax.imageio.ImageIO;
 
+import com.peperonistudios.entities.Collectable;
 import com.peperonistudios.entities.Enemy;
 import com.peperonistudios.entities.Entity;
+import com.peperonistudios.entities.Fruit;
 import com.peperonistudios.entities.Player;
 import com.peperonistudios.graficos.Spritesheet;
 import com.peperonistudios.main.Game;
@@ -36,7 +38,7 @@ public class World {
 
         switch(pixelAtual) {
             case 0xFF000000:
-                tiles[xx + (yy * WIDTH)] = new FloorTile(xx * 16, yy * 16, Tile.TILE_FLOOR);
+                //tiles[xx + (yy * WIDTH)] = new FloorTile(xx * 16, yy * 16, Tile.TILE_FLOOR);
                 break;
             case 0xFFFFFFFF:
                 tiles[xx + (yy * WIDTH)] = new WallTile(xx * 16, yy * 16, Tile.TILE_WALL);
@@ -73,6 +75,42 @@ public class World {
                                      64, 1.5);
                 Game.entities.add(lavender);
                 Game.enemies.add(lavender);
+                break;
+            case 0xFFFFF0A8:
+                // COIN
+                Collectable coin = new Collectable(xx*16, yy*16, 16, 16, Entity.COIN, 100);
+                Game.entities.add(coin);
+                Game.collectables.add(coin);
+                break;
+            case 0xFFE5CF6B:
+                // BIG COIN
+                Collectable bcoin = new Collectable(xx*16, yy*16, 16, 16, Entity.BIG_COIN, 250);
+                Game.entities.add(bcoin);
+                Game.collectables.add(bcoin);
+                break;
+            case 0xFFAF0026:
+                // CHERRY
+                Fruit cherry = new Fruit(xx*16, yy*16, 16, 16, Entity.CHERRY, 500);
+                Game.entities.add(cherry);
+                Game.collectables.add(cherry);
+                break;
+            case 0xFFFF7F7F:
+                // STRAWBERRY
+                Fruit strawberry = new Fruit(xx*16, yy*16, 16, 16, Entity.STRAWBERRY, 500);
+                Game.entities.add(strawberry);
+                Game.collectables.add(strawberry);
+                break;
+            case 0xFFFFB27F:
+                // ORANGE
+                Fruit oranges = new Fruit(xx*16, yy*16, 16, 16, Entity.ORANGE, 500);
+                Game.entities.add(oranges);
+                Game.collectables.add(oranges);
+                break;
+            case 0xFFFF4538:
+                // APPLE
+                Fruit apple = new Fruit(xx*16, yy*16, 16, 16, Entity.APPLE, 500);
+                Game.entities.add(apple);
+                Game.collectables.add(apple);
                 break;
 
             default:

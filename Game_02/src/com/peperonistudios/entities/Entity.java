@@ -5,6 +5,8 @@ import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.util.Comparator;
 
+import com.peperonistudios.main.Game;
+
 public class Entity {
 	
 	protected double x;
@@ -15,6 +17,14 @@ public class Entity {
 	
 	protected BufferedImage sprite;
 	protected int depth;
+
+	public static BufferedImage COIN = Game.spritesheet.getSprite(112,64, 16, 16);
+	public static BufferedImage BIG_COIN = Game.spritesheet.getSprite(128,64, 16, 16);
+	
+	public static BufferedImage CHERRY = Game.spritesheet.getSprite(96,80, 16, 16);
+	public static BufferedImage STRAWBERRY = Game.spritesheet.getSprite(112,80, 16, 16);
+	public static BufferedImage ORANGE = Game.spritesheet.getSprite(128,80, 16, 16);
+	public static BufferedImage APPLE = Game.spritesheet.getSprite(144,80, 16, 16);
 	
 	public Entity(double x, double y, int width, int height, BufferedImage sprite, int depth) {
 		this.x = x;
