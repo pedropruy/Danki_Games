@@ -12,6 +12,7 @@ import com.peperonistudios.entities.Enemy;
 import com.peperonistudios.entities.Entity;
 import com.peperonistudios.entities.Fruit;
 import com.peperonistudios.entities.Player;
+import com.peperonistudios.entities.Power_Pallet;
 import com.peperonistudios.graficos.Spritesheet;
 import com.peperonistudios.main.Game;
 
@@ -43,6 +44,9 @@ public class World {
             case 0xFFFFFFFF:
                 tiles[xx + (yy * WIDTH)] = new WallTile(xx * 16, yy * 16, Tile.TILE_WALL);
                 break;
+            case 0xFF808080:
+                tiles[xx + (yy * WIDTH)] = new DoorTile(xx * 16, yy * 16, Tile.TILE_DOOR);
+                break;
             case 0xFFFFD800:
                 // PLAYER
                 Game.player.setX(xx * 16);
@@ -51,64 +55,64 @@ public class World {
             case 0xFFFF006E:
                 // MAGENTA GHOST
                 Enemy magenta = new Enemy(xx * 16, yy * 16, 16, 16, 0,
-                                     16, 1.5);
+                                     16, 1,1,1,14,14);
                 Game.entities.add(magenta);
                 Game.enemies.add(magenta);
                 break;
             case 0xFFFF6A00:
                 // ORANGE GHOST
                 Enemy orange = new Enemy(xx * 16, yy * 16, 16, 16, 0,
-                                     32, 1.5);
+                                     32, 1,1,1,14,14);
                 Game.entities.add(orange);
                 Game.enemies.add(orange);
                 break;
             case 0xFFB6FF00:
                 // LIME GHOST
                 Enemy lime = new Enemy(xx * 16, yy * 16, 16, 16, 0,
-                                     48, 1.5);
+                                     48, 1,1,1,14,14);
                 Game.entities.add(lime);
                 Game.enemies.add(lime);
                 break;
             case 0xFF8900FF:
                 // LAVENDER GHOST
                 Enemy lavender = new Enemy(xx * 16, yy * 16, 16, 16, 0,
-                                     64, 1.5);
+                                     64, 1,1,1,14,14);
                 Game.entities.add(lavender);
                 Game.enemies.add(lavender);
                 break;
             case 0xFFFFF0A8:
                 // COIN
-                Collectable coin = new Collectable(xx*16, yy*16, 16, 16, Entity.COIN, 100);
+                Collectable coin = new Collectable(xx*16, yy*16, 16, 16, Entity.COIN, 100,5,5,6,6);
                 Game.entities.add(coin);
                 Game.collectables.add(coin);
                 break;
             case 0xFFE5CF6B:
                 // BIG COIN
-                Collectable bcoin = new Collectable(xx*16, yy*16, 16, 16, Entity.BIG_COIN, 250);
-                Game.entities.add(bcoin);
-                Game.collectables.add(bcoin);
+                Power_Pallet ppallet = new Power_Pallet(xx*16, yy*16, 16, 16, null, 250,3,3,10,10);
+                Game.entities.add(ppallet);
+                Game.collectables.add(ppallet);
                 break;
             case 0xFFAF0026:
                 // CHERRY
-                Fruit cherry = new Fruit(xx*16, yy*16, 16, 16, Entity.CHERRY, 500);
+                Fruit cherry = new Fruit(xx*16, yy*16, 16, 16, Entity.CHERRY, 500,0,0,16,16);
                 Game.entities.add(cherry);
                 Game.collectables.add(cherry);
                 break;
             case 0xFFFF7F7F:
                 // STRAWBERRY
-                Fruit strawberry = new Fruit(xx*16, yy*16, 16, 16, Entity.STRAWBERRY, 500);
+                Fruit strawberry = new Fruit(xx*16, yy*16, 16, 16, Entity.STRAWBERRY, 500,1,1,14,14);
                 Game.entities.add(strawberry);
                 Game.collectables.add(strawberry);
                 break;
             case 0xFFFFB27F:
                 // ORANGE
-                Fruit oranges = new Fruit(xx*16, yy*16, 16, 16, Entity.ORANGE, 500);
+                Fruit oranges = new Fruit(xx*16, yy*16, 16, 16, Entity.ORANGE, 500,1,1,14,14);
                 Game.entities.add(oranges);
                 Game.collectables.add(oranges);
                 break;
             case 0xFFFF4538:
                 // APPLE
-                Fruit apple = new Fruit(xx*16, yy*16, 16, 16, Entity.APPLE, 500);
+                Fruit apple = new Fruit(xx*16, yy*16, 16, 16, Entity.APPLE, 500,1,1,14,14);
                 Game.entities.add(apple);
                 Game.collectables.add(apple);
                 break;
@@ -120,9 +124,67 @@ public class World {
         }
     }
 }
+        boolean right = false, left = false, up = false, down = false, door = false;
+		for(int xx = 0; xx < map.getWidth(); xx++) {
+            for(int yy = 0; yy < map.getHeight(); yy++) {
+                Tile t = tiles[xx + (yy * WIDTH)];
+                if (t instanceof WallTile) {
+                    // Verifica à esquerda (só se não estiver na borda esquerda)
+                    if (xx > 0 && tiles[(xx-1) + (yy * WIDTH)] instanceof WallTile) 
+                        left = true;
+                    
+                    // Verifica à direita (só se não estiver na borda direita)
+                    if (xx < map.getWidth() - 1 && tiles[(xx+1) + (yy * WIDTH)] instanceof WallTile)
+                        right = true;
+                    
+                    // Verifica acima (só se não estiver na borda superior)
+                    if (yy > 0 && tiles[xx + ((yy-1) * WIDTH)] instanceof WallTile)
+                        up = true;
+                    
+                    // Verifica abaixo (só se não estiver na borda inferior)
+                    if (yy < map.getHeight() - 1 && tiles[xx + ((yy+1) * WIDTH)] instanceof WallTile)
+                        down = true;
+
+                    if (!left && right && !up && !down)
+                        tiles[xx + (yy * WIDTH)] = new WallTile(xx*16, yy*16, Tile.TILE_WALL_1);
+                    else if (left && right && !up && !down)
+                        tiles[xx + (yy * WIDTH)] = new WallTile(xx*16, yy*16, Tile.TILE_WALL_2);
+                    else if (left && !right && !up && !down)
+                        tiles[xx + (yy * WIDTH)] = new WallTile(xx*16, yy*16, Tile.TILE_WALL_3);
+                    else if (!left && !right && !up && down)
+                        tiles[xx + (yy * WIDTH)] = new WallTile(xx*16, yy*16, Tile.TILE_WALL_4);
+                    else if (!left && !right && up && down)
+                        tiles[xx + (yy * WIDTH)] = new WallTile(xx*16, yy*16, Tile.TILE_WALL_5);
+                    else if (!left && !right && up && !down)
+                        tiles[xx + (yy * WIDTH)] = new WallTile(xx*16, yy*16, Tile.TILE_WALL_6);
+                    else if (!left && right && !up && down)
+                        tiles[xx + (yy * WIDTH)] = new WallTile(xx*16, yy*16, Tile.TILE_WALL_7);
+                    else if (left && right && !up && down)
+                        tiles[xx + (yy * WIDTH)] = new WallTile(xx*16, yy*16, Tile.TILE_WALL_8);
+                    else if (left && !right && !up && down)
+                        tiles[xx + (yy * WIDTH)] = new WallTile(xx*16, yy*16, Tile.TILE_WALL_9);
+                    else if (!left && right && up && down)
+                        tiles[xx + (yy * WIDTH)] = new WallTile(xx*16, yy*16, Tile.TILE_WALL_10);
+                    else if (left && right && up && down)
+                        tiles[xx + (yy * WIDTH)] = new WallTile(xx*16, yy*16, Tile.TILE_WALL_11);
+                    else if (left && !right && up && down)
+                        tiles[xx + (yy * WIDTH)] = new WallTile(xx*16, yy*16, Tile.TILE_WALL_12);
+                    else if (!left && right && up && !down)
+                        tiles[xx + (yy * WIDTH)] = new WallTile(xx*16, yy*16, Tile.TILE_WALL_13);
+                    else if (left && right && up && !down)
+                        tiles[xx + (yy * WIDTH)] = new WallTile(xx*16, yy*16, Tile.TILE_WALL_14);
+                    else if (left && !right && up && !down)
+                        tiles[xx + (yy * WIDTH)] = new WallTile(xx*16, yy*16, Tile.TILE_WALL_15);
+
+                    right = false; left = false; up = false; down = false;
+                }
+            }
+        }
+
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
+
 	}
 
     // Geração de mapa "automática"
@@ -167,7 +229,7 @@ public class World {
         }
     }
 
-    public static boolean isFreeCreature(int xnext, int ynext, int zplayer) {
+    public static boolean isFreeCreature(int xnext, int ynext) {
         // Facilita a movimentação do Player
         int pxl_a_menos = 1;
 
@@ -195,7 +257,6 @@ public class World {
               (tiles[x4 + (y4*World.WIDTH)] instanceof ObstacleTile)))
             return true;
         
-        if (zplayer > 0) return true;
         return false;
     }
 
@@ -231,7 +292,8 @@ public class World {
 		Game.entities = new ArrayList<Entity>();
 		Game.enemies = new ArrayList<Enemy>();
 		Game.spritesheet = new Spritesheet("/spritesheet.png");
-		Game.player = new Player(0,0,16,16,16,0);
+		Game.player = new Player(0,0,16,16,0,
+                          0,1,1,14,14);
 		Game.entities.add(Game.player);
         Game.world = new World("/level.png");
 	}

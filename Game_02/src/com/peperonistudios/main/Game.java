@@ -88,7 +88,8 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
 		collectables = new ArrayList<Collectable>();
 
 		spritesheet = new Spritesheet("/spritesheet.png");
-		player = new Player(0,0,16,16,16,0);
+		player = new Player(0,0,16,16,0,
+			         0,1,1,14,14);
 		entities.add(player);
 
 		try {

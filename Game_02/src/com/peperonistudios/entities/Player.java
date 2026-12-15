@@ -1,5 +1,6 @@
 package com.peperonistudios.entities;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
 import java.awt.image.AffineTransformOp;
@@ -20,38 +21,49 @@ public class Player extends Creature {
 
 	public static int pontuacao = 0;
 	
-	public Player(double x, double y, int width, int height, int xsprite, int ysprite) {
-		super(x, y, width, height, xsprite, ysprite);
+	public Player(double x, double y, int width, int height, int xsprite, int ysprite,
+				  int maskx, int masky, int maskw, int maskh) {
+		super(x, y, width, height, xsprite, ysprite, maskx, masky, maskw, maskh);
 
 		this.depth = 1;
+
+		this.maxFrames = 4;
+		this.maxIndex = 2;
 
 		this.dir = null_dir;
 
 		this.speed = 1.1;
 
-		sidePlayer = new BufferedImage[2];
-		for(int i = 0; i < 2; i++) 
+		sidePlayer = new BufferedImage[3];
+		for(int i = 0; i < 3; i++) 
 			sidePlayer[i] = Game.spritesheet.getSprite(xsprite+(i*16), ysprite, width, height);
 	}
 
 	public void tick() {
 		moved = false;
-		if(right && World.isFreeCreature((int)(x + speed),this.getY(), this.getZ())) {
+
+		if(dir == right_dir && World.isFreeCreature((int)(x + speed),this.getY())) {
 			moved = true;
-			dir = right_dir;
 			x+=speed;
-		} else if (left && World.isFreeCreature((int)(x - speed),this.getY(), this.getZ())) {
+		} else if (dir == left_dir && World.isFreeCreature((int)(x - speed),this.getY())) {
 			moved = true;
-			dir = left_dir;
 			x-=speed;
-		} else if(up && World.isFreeCreature(this.getX(),(int)(y - speed), this.getZ())) {
+		} else if(dir == up_dir && World.isFreeCreature(this.getX(),(int)(y - speed))) {
 			moved = true;
-			dir = up_dir;
 			y-=speed;
-		} else if (down && World.isFreeCreature(this.getX(),(int)(y + speed), this.getZ())) {
+		} else if (dir == down_dir && World.isFreeCreature(this.getX(),(int)(y + speed))) {
 			moved = true;
-			dir = down_dir;
 			y+=speed;
+		}
+
+		if(right && World.isFreeCreature((int)(x + speed),this.getY())) {
+			dir = right_dir;
+		} else if (left && World.isFreeCreature((int)(x - speed),this.getY())) {
+			dir = left_dir;
+		} else if(up && World.isFreeCreature(this.getX(),(int)(y - speed))) {
+			dir = up_dir;
+		} else if (down && World.isFreeCreature(this.getX(),(int)(y + speed))) {
+			dir = down_dir;
 		}
 
 		if(moved) {
@@ -68,11 +80,20 @@ public class Player extends Creature {
 
 	public void checkCollisionItems () {
 		for (int i = 0; i < Game.collectables.size(); i++) {
-			Entity atual = Game.collectables.get(i);
+			Collectable atual = Game.collectables.get(i);
 			if (Entity.isColliding(this, atual)) {
 				Game.collectables.remove(i);
 				Game.entities.remove(atual);
-				pontuacao += 500;
+				pontuacao += atual.Get_Points();
+				if (atual instanceof Power_Pallet) {
+					// Change all ghosts to scatter
+					for (int j = 0; j < Game.enemies.size(); j++) {
+						Enemy e = Game.enemies.get(j);
+						e.scatterTime = 0;
+						if (!e.scatterMode && !e.eyesMode)
+							e.changeMode("scatter");
+					}
+				}
 				return;
 			}
 		}
@@ -84,7 +105,8 @@ public class Player extends Creature {
 		Game.entities = new ArrayList<Entity>();
 		Game.enemies = new ArrayList<Enemy>();
 		Game.spritesheet = new Spritesheet("/spritesheet.png");
-		Game.player = new Player(0,0,16,16,0,0);
+		Game.player = new Player(0,0,16,16,0,
+						  0,1,1,14,14);
 		Game.entities.add(Game.player);
 		Game.world = new World("/level.png");
 	}
@@ -124,6 +146,10 @@ public class Player extends Creature {
 		}
 
     	if (spriteAtual == null) return;
-		g2d.drawImage(spriteAtual, this.getX() - Camera.x, this.getY() - Camera.y - this.getZ(), null);
+		
+		//g2d.setColor(Color.red);
+		//g2d.fillRect(this.getX() - Camera.x + maskx, this.getY() - Camera.y + masky, maskw, maskh);
+
+		g2d.drawImage(spriteAtual, this.getX() - Camera.x, this.getY() - Camera.y, null);
 	}
 }

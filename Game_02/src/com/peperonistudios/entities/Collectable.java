@@ -11,8 +11,9 @@ public class Collectable extends Entity {
 	
     protected int pontos;
 
-	public Collectable(int x, int y, int width, int height, BufferedImage sprite, int pontos) {
-        super(x, y, width, height, sprite, 2);
+	public Collectable(int x, int y, int width, int height, BufferedImage sprite, int pontos,
+                       int maskx, int masky, int maskw, int maskh) {
+        super(x, y, width, height, sprite, 2, maskx, masky, maskw, maskh);
 
 		this.pontos = pontos;
     }
@@ -22,6 +23,9 @@ public class Collectable extends Entity {
     public void tick() { }
 
 	public void render(Graphics2D g2d) {
+		//g2d.setColor(Color.red);
+		//g2d.fillRect(this.getX() - Camera.x + maskx, this.getY() - Camera.y + masky, maskw, maskh);
+
 		g2d.drawImage(sprite, this.getX() - Camera.x, this.getY() - Camera.y, null);
     }
 }

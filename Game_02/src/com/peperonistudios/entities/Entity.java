@@ -11,7 +11,6 @@ public class Entity {
 	
 	protected double x;
 	protected double y;
-	protected double z;
 	protected int width;
 	protected int height;
 	
@@ -19,34 +18,44 @@ public class Entity {
 	protected int depth;
 
 	public static BufferedImage COIN = Game.spritesheet.getSprite(112,64, 16, 16);
-	public static BufferedImage BIG_COIN = Game.spritesheet.getSprite(128,64, 16, 16);
+	public static BufferedImage BIG_COIN1 = Game.spritesheet.getSprite(128,64, 16, 16);
+	public static BufferedImage BIG_COIN2 = Game.spritesheet.getSprite(144,64, 16, 16);
 	
 	public static BufferedImage CHERRY = Game.spritesheet.getSprite(96,80, 16, 16);
 	public static BufferedImage STRAWBERRY = Game.spritesheet.getSprite(112,80, 16, 16);
 	public static BufferedImage ORANGE = Game.spritesheet.getSprite(128,80, 16, 16);
 	public static BufferedImage APPLE = Game.spritesheet.getSprite(144,80, 16, 16);
 	
-	public Entity(double x, double y, int width, int height, BufferedImage sprite, int depth) {
+	protected int maskx, masky, maskw, maskh;
+
+	public Entity(double x, double y, int width, int height, BufferedImage sprite, int depth, int maskx, int masky, int maskw, int maskh) {
 		this.x = x;
 		this.y = y;
-		this.z = 0;
 		this.width = width;
 		this.height = height;
 		this.sprite = sprite;
 		this.depth = depth;
+	
+		this.maskx = maskx;
+		this.masky = masky;
+		this.maskw = maskw;
+		this.maskh = maskh;
+	}
+	
+	public void setMask(int maskx, int masky, int maskw, int maskh) {
+		this.maskx = maskx;
+		this.masky = masky;
+		this.maskw = maskw;
+		this.maskh = maskh;
 	}
 	
 	public void setX(double newX) { this.x = newX; }
 
 	public void setY(double newY) { this.y = newY; }
-
-	public void setZ(double newZ) { this.z = newZ; }
 	
 	public int getX() { return (int)this.x; }
 	
 	public int getY() { return (int)this.y; }
-
-	public int getZ() { return (int)this.z; }
 	
 	public int getWidth() {	return this.width; }
 	
@@ -55,8 +64,8 @@ public class Entity {
 	public void tick() { }
 
 	public static boolean isColliding (Entity e1, Entity e2) {
-		Rectangle e1Mask = new Rectangle(e1.getX(), e1.getY(), e1.getWidth(), e1.getHeight());
-		Rectangle e2Mask = new Rectangle(e2.getX(), e2.getY(), e2.getWidth(), e2.getHeight());
+		Rectangle e1Mask = new Rectangle(e1.getX() + e1.maskx, e1.getY() + e1.masky, e1.maskw, e1.maskh);
+		Rectangle e2Mask = new Rectangle(e2.getX() + e2.maskx, e2.getY() + e2.masky, e2.maskw, e2.maskh);
 
 		return e1Mask.intersects(e2Mask);
 	}

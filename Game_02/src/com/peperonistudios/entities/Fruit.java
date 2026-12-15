@@ -1,5 +1,6 @@
 package com.peperonistudios.entities;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 
@@ -10,8 +11,9 @@ public class Fruit extends Collectable {
 
     protected int frames = 0, maxFrames = 15, index = 0, maxIndex = 4, offset = 0;
 
-    public Fruit(int x, int y, int width, int height, BufferedImage sprite, int pontos) {
-        super(x, y, width, height, sprite, pontos);
+    public Fruit(int x, int y, int width, int height, BufferedImage sprite, int pontos,
+				 int maskx, int masky, int maskw, int maskh) {
+        super(x, y, width, height, sprite, pontos, maskx, masky, maskw, maskh);
 		index = Game.rand.nextInt(4);
     }
 
@@ -45,6 +47,9 @@ public class Fruit extends Collectable {
 	}
 
 	public void render(Graphics2D g2d) {
+		//g2d.setColor(Color.red);
+		//g2d.fillRect(this.getX() - Camera.x + maskx, this.getY() - Camera.y + masky, maskw, maskh);
+
 		g2d.drawImage(sprite, this.getX() - Camera.x, this.getY() - Camera.y - offset, null);
     }
     

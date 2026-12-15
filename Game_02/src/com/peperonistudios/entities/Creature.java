@@ -23,8 +23,8 @@ public class Creature extends Entity{
 	protected boolean moved = false;
 	protected BufferedImage[] spriteCreature;
 
-    public Creature(double x, double y, int width, int height, int xsprite, int ysprite) {
-		super(x, y, width, height, null, 0);
+    public Creature(double x, double y, int width, int height, int xsprite, int ysprite, int maskx, int masky, int maskw, int maskh) {
+		super(x, y, width, height, null, 0, maskx, masky, maskw, maskh);
 
 		spriteCreature = new BufferedImage[2];
 		spriteCreature[0] = Game.spritesheet.getSprite(xsprite, ysprite, 16, 16);
@@ -84,6 +84,6 @@ public class Creature extends Entity{
     	BufferedImage spriteAtual = spriteCreature[index];
 
     	// Caso não tiver levado dano, desenha normalmente
-        g2d.drawImage(spriteAtual, this.getX() - Camera.x, this.getY() - Camera.y - this.getZ(), null);
+        g2d.drawImage(spriteAtual, this.getX() - Camera.x, this.getY() - Camera.y, null);
     }
 }
